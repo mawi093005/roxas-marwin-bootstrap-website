@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Spotify subscription landing page made for a Bootstrap 5 laboratory activity.">
+  <title>Spotify Premium | Bootstrap Activity</title>
+  <!-- All framework files are local. Custom CSS and JavaScript stay in this file. -->
+  <link rel="stylesheet" href="bootstrap5/css/bootstrap.min.css">
+  <link rel="stylesheet" href="bootstrap5/css/bootstrap-icons.min.css">
+  <style>
+    :root { --green: #1ed760; --accent: #087c35; --ink: #121212; --soft: #f3f5f4; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; }
+    /* Readable fallback symbols until the optional icon font is installed. */
+    html:not(.icons-ready) .bi::before { display: inline-block; font-style: normal; }
+    html:not(.icons-ready) .bi-spotify::before { content: '◉'; }
+    html:not(.icons-ready) .bi-headphones::before { content: '♫'; }
+    html:not(.icons-ready) .bi-download::before { content: '↓'; }
+    html:not(.icons-ready) .bi-skip-forward-fill::before { content: '▸▸'; }
+    html:not(.icons-ready) .bi-check-lg::before { content: '✓'; }
+    html:not(.icons-ready) .bi-moon-stars-fill::before { content: '☾'; }
+    html:not(.icons-ready) .bi-sun-fill::before { content: '☀'; }
+    html:not(.icons-ready) .bi-chevron-left::before { content: '❮'; }
+    html:not(.icons-ready) .bi-chevron-right::before { content: '❯'; }
+    html:not(.icons-ready) .bi-facebook::before { content: 'f'; font-weight: 700; }
+    html:not(.icons-ready) .bi-twitter-x::before { content: '𝕏'; }
+    .navbar { min-height: 70px; background: #fff; box-shadow: 0 2px 7px #0000000c; }
+    .navbar-brand { color: var(--accent) !important; font-weight: 700; font-size: 1.35rem; }
+    .navbar-brand .bi { font-size: 1.6rem; vertical-align: -.1em; }
+    .nav-link { color: var(--ink); font-size: 1.05rem; }
+    .nav-link:hover, .nav-link:focus { color: var(--accent); }
+    .theme-toggle { width: 38px; height: 38px; border: 1px solid currentColor; border-radius: 50%; color: var(--ink); background: transparent; }
+    .hero { min-height: 535px; display: flex; align-items: center; background: linear-gradient(115deg, #0b8236, #1db954 52%, #075d2b); color: #fff; padding: 85px 0; text-align: center; }
+    .hero .badge { background: #fff; color: #087c35; font-size: .85rem; font-weight: 500; padding: .65rem 1.1rem; }
+    .hero h1 { font-size: clamp(2.4rem, 4.3vw, 4rem); line-height: 1.22; font-weight: 750; margin: 25px auto; max-width: 1000px; }
+    .hero p { max-width: 870px; margin: 0 auto 27px; font-size: 1.16rem; line-height: 1.7; color: #f0fff4; }
+    .hero .btn { padding: 12px 24px; font-weight: 700; }
+    .hero .btn-light { color: #075d2b; }
+    .section-space { padding: 74px 0; }
+    .section-heading { font-size: clamp(2rem, 3vw, 2.7rem); font-weight: 750; margin-bottom: 13px; }
+    .section-subtitle { color: #565c58; font-size: 1.05rem; margin-bottom: 43px; }
+    .section-muted { background: var(--soft); }
+    .feature-card { padding: 30px; border: 0; border-radius: 6px; box-shadow: 0 6px 16px #0000000b; background: #fff; }
+    .feature-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 14px; }
+    .feature-card h3 .bi { color: var(--accent); margin-right: 8px; }
+    .feature-card p { line-height: 1.7; margin-bottom: 0; color: #424843; }
+    .pricing-row { padding-top: 8px; }
+    .plan-card { position: relative; border: 1px solid #00000008; border-radius: 6px; padding: 35px 30px; box-shadow: 0 4px 12px #00000007; background: #fff; }
+    .plan-card.popular { border: 2px solid var(--accent); }
+    .popular-badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--accent); color: #fff; padding: 9px 19px; white-space: nowrap; }
+    .plan-card h3 { font-size: 1.35rem; font-weight: 700; margin: 0 0 26px; }
+    .popular h3 { color: var(--accent); }
+    .price { font-size: clamp(2.4rem, 3.4vw, 3.4rem); font-weight: 750; white-space: nowrap; margin-bottom: 24px; }
+    .price small { font-size: .95rem; font-weight: 600; }
+    .plan-card ul { list-style: none; padding: 0; line-height: 1.7; margin-bottom: 25px; }
+    .plan-card li { margin-bottom: 10px; display: flex; gap: 9px; }
+    .plan-card li .bi { color: var(--accent); }
+    .btn-spotify { background: var(--accent); border: 1px solid var(--accent); color: #fff; font-weight: 700; }
+    .btn-spotify:hover, .btn-spotify:focus { background: #065c28; border-color: #065c28; color: #fff; }
+    .btn-outline-spotify { color: var(--accent); border: 1px solid var(--accent); font-weight: 700; }
+    .btn-outline-spotify:hover, .btn-outline-spotify:focus { color: #fff; background: var(--accent); }
+    .plan-card .btn { padding: 10px; }
+    .small-note { color: #656b67; font-size: .85rem; }
+    .review-carousel { margin-top: 30px; }
+    .review-content { padding: 8px 90px 15px; min-height: 140px; }
+    .review-content blockquote { font-size: 1.2rem; line-height: 1.7; margin-bottom: 20px; }
+    .review-content strong { display: block; }
+    .review-content p { color: #565c58; margin-bottom: 0; }
+    .review-arrow { background: #242824; color: #fff; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+    .carousel-control-prev, .carousel-control-next { width: 6%; opacity: .85; }
+    .contact-form { max-width: 740px; margin: auto; }
+    .form-label { margin-bottom: 9px; }
+    .form-control { padding: 12px 15px; border-color: #dfe4e0; border-radius: 5px; }
+    .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem #1ed76030; }
+    footer { padding: 25px 0 32px; }
+    .social-links { display: flex; justify-content: center; gap: 22px; margin-bottom: 20px; }
+    .social-links a { color: var(--ink); font-size: 1.3rem; }
+    .demo-dialog { border: 0; border-radius: 6px; padding: 34px; width: min(92vw, 520px); color: var(--ink); background: #fff; text-align: center; }
+    .demo-dialog::backdrop { background: #0008; }
+    .dialog-symbol { width: 82px; height: 82px; border: 4px solid #e8b789; color: #d69762; border-radius: 50%; font-size: 55px; line-height: 73px; margin: 0 auto 28px; }
+    .demo-dialog h2 { font-weight: 700; font-size: 1.8rem; margin-bottom: 20px; }
+    footer p { color: #666d68; font-size: .88rem; }
+    [data-bs-theme="dark"] { --accent: #1ed760; --ink: #f5f5f5; --soft: #191c1a; }
+    [data-bs-theme="dark"] body, [data-bs-theme="dark"] .navbar { background: #121212; color: var(--ink); }
+    [data-bs-theme="dark"] .feature-card, [data-bs-theme="dark"] .plan-card { background: #222623; border-color: #3f4942; }
+    [data-bs-theme="dark"] .plan-card.popular { border-color: var(--accent); }
+    [data-bs-theme="dark"] .section-subtitle, [data-bs-theme="dark"] .feature-card p,
+    [data-bs-theme="dark"] .review-content p, [data-bs-theme="dark"] .small-note, [data-bs-theme="dark"] footer p { color: #c0c6c2; }
+    [data-bs-theme="dark"] .btn-spotify, [data-bs-theme="dark"] .popular-badge { background: #1ed760; color: #121212; }
+    [data-bs-theme="dark"] .btn-outline-spotify:hover { color: #121212; }
+    [data-bs-theme="dark"] .form-control { background: #222623; color: #fff; border-color: #4c554f; }
+    [data-bs-theme="dark"] .form-control::placeholder { color: #aab3ac; }
+    [data-bs-theme="dark"] .navbar-toggler { border-color: #86948b; }
+    [data-bs-theme="dark"] .navbar-toggler-icon { filter: invert(1); }
+    [data-bs-theme="dark"] .swal2-popup { background: #222623; color: #fff; }
+    [data-bs-theme="dark"] .demo-dialog { background: #222623; color: #fff; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #2594ff; outline-offset: 4px; }
+    @media (max-width: 767.98px) {
+      .hero { min-height: 510px; padding: 65px 0; }
+      .section-space { padding: 55px 0; }
+      .section-subtitle { margin-bottom: 32px; }
+      .plan-card { padding: 30px 25px; }
+      .review-content { padding: 8px 35px 15px; min-height: 240px; }
+      .review-content blockquote { font-size: 1.05rem; }
+      .carousel-control-prev, .carousel-control-next { width: 8%; }
+      .navbar-collapse { padding: 12px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .carousel-item { transition: none; }
+    }
+
+    /* Smooth hover animations for the feature and subscription cards. */
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .feature-card, .plan-card {
+        transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+      }
+      .feature-card h3 .bi::before {
+        transition: transform 240ms ease;
+      }
+      .plan-card .btn {
+        transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+      }
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 32px rgba(8, 124, 53, .14), inset 0 0 0 1px rgba(30, 215, 96, .42);
+      }
+      .feature-card:hover h3 .bi::before {
+        transform: scale(1.15) rotate(-6deg);
+      }
+      .plan-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--accent);
+        box-shadow: 0 16px 34px rgba(8, 124, 53, .16);
+      }
+      .plan-card.popular:hover {
+        box-shadow: 0 18px 38px rgba(30, 215, 96, .22);
+      }
+      .plan-card .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(8, 124, 53, .2);
+      }
+      .plan-card .btn:active {
+        transform: translateY(0);
+      }
+    }
+    .plan-card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(30, 215, 96, .2);
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Navigation: the same five links and theme button as the reference. -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home"><i class="bi bi-spotify me-2" aria-hidden="true"></i>Spotify Premium</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><i class="bi bi-moon-stars-fill" id="themeIcon" aria-hidden="true"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 2. Hero: centered badge, two-line title, description, and two buttons. -->
+    <header class="hero" id="home">
+      <div class="container">
+        <span class="badge rounded-pill">Spotify Premium</span>
+        <h1>Listen without limits.<br>Feel every beat with Spotify.</h1>
+        <p>Enjoy uninterrupted music, download your favorite playlists, and listen your way.<br class="d-none d-lg-block"> Find a subscription that fits your everyday soundtrack.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a class="btn btn-light btn-lg" href="#pricing">Get Premium</a>
+          <a class="btn btn-outline-light btn-lg" href="#features">Explore Premium Features</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. Features: three equal cards using Bootstrap's responsive grid. -->
+    <section class="section-space section-muted" id="features" aria-labelledby="featuresHeading">
+      <div class="container">
+        <div class="text-center"><h2 class="section-heading" id="featuresHeading">Powerful Features</h2><p class="section-subtitle">More music. Fewer interruptions. A better way to listen.</p></div>
+        <div class="row g-4">
+          <div class="col-sm-12 col-md-4"><article class="card feature-card h-100"><h3><i class="bi bi-headphones" aria-hidden="true"></i>Ad-Free Listening</h3><p>Keep the music going without ad breaks. Enjoy your favorite songs from start to finish.</p></article></div>
+          <div class="col-sm-12 col-md-4"><article class="card feature-card h-100"><h3><i class="bi bi-download" aria-hidden="true"></i>Listen Offline</h3><p>Download your playlists and albums. Take your music with you, even without an internet connection.</p></article></div>
+          <div class="col-sm-12 col-md-4"><article class="card feature-card h-100"><h3><i class="bi bi-skip-forward-fill" aria-hidden="true"></i>Play Your Way</h3><p>Choose the tracks you love, skip whenever you want, and build a soundtrack for every mood.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pricing: three tiers; the middle subscription is highlighted. -->
+    <section class="section-space" id="pricing" aria-labelledby="pricingHeading">
+      <div class="container">
+        <div class="text-center"><h2 class="section-heading" id="pricingHeading">Flexible Pricing</h2><p class="section-subtitle">Choose the plan that fits the way you listen.</p></div>
+        <div class="row g-4 pricing-row">
+          <div class="col-sm-12 col-md-4"><article class="plan-card h-100 d-flex flex-column"><h3>Student</h3><p class="price">₱75.00 <small>/mo</small></p><ul><li><i class="bi bi-check-lg" aria-hidden="true"></i>1 Premium account</li><li><i class="bi bi-check-lg" aria-hidden="true"></i>Ad-free and offline music</li><li><i class="bi bi-check-lg" aria-hidden="true"></i>For eligible college students</li></ul><button class="btn btn-outline-spotify w-100 mt-auto plan-button" type="button" data-plan="Student" data-price="75">Get Premium Student</button></article></div>
+          <div class="col-sm-12 col-md-4"><article class="plan-card popular h-100 d-flex flex-column"><span class="badge rounded-pill popular-badge">Most Popular</span><h3>Individual</h3><p class="price">₱149.00 <small>/mo</small></p><ul><li><i class="bi bi-check-lg" aria-hidden="true"></i>1 Premium account</li><li><i class="bi bi-check-lg" aria-hidden="true"></i>Ad-free and offline music</li><li><i class="bi bi-check-lg" aria-hidden="true"></i>Listen on your own terms</li></ul><button class="btn btn-spotify w-100 mt-auto plan-button" type="button" data-plan="Individual" data-price="149">Get Premium Individual</button></article></div>
+          <div class="col-sm-12 col-md-4"><article class="plan-card h-100 d-flex flex-column"><h3>Family</h3><p class="price">₱239.00 <small>/mo</small></p><ul><li><i class="bi bi-check-lg" aria-hidden="true"></i>Up to 6 Premium accounts</li><li><i class="bi bi-check-lg" aria-hidden="true"></i>For family at one address</li><li><i class="bi bi-check-lg" aria-hidden="true"></i>Separate music for everyone</li></ul><button class="btn btn-outline-spotify w-100 mt-auto plan-button" type="button" data-plan="Family" data-price="239">Get Premium Family</button></article></div>
+        </div>
+        <p class="small-note text-center mt-4 mb-0">Illustrative prices for this classroom activity. No purchase or real subscription is made.</p>
+      </div>
+    </section>
+
+    <!-- 5. Reviews: Bootstrap carousel with previous and next controls. -->
+    <section class="section-space section-muted text-center" id="testimonials" aria-labelledby="reviewsHeading">
+      <div class="container">
+        <h2 class="section-heading" id="reviewsHeading">What People Say</h2>
+        <div id="reviewCarousel" class="carousel slide review-carousel" data-bs-interval="false" aria-label="Sample listener reviews">
+          <div class="carousel-inner" aria-live="polite">
+            <div class="carousel-item active"><div class="review-content"><blockquote>“My study playlists keep me focused. Listening without ads makes every session better.”</blockquote><strong>Renzon A., BSIT Student</strong><p>Premium Student listener</p></div></div>
+            <div class="carousel-item"><div class="review-content"><blockquote>“I download my favorite albums before leaving home, so my music is always ready for the commute.”</blockquote><strong>Randolp M., Music Enthusiast</strong><p>Premium Individual listener</p></div></div>
+            <div class="carousel-item"><div class="review-content"><blockquote>“Everyone at home has a different taste in music. Separate accounts keep our playlists our own.”</blockquote><strong>Danmar R., Playlist Curator</strong><p>Premium Family listener</p></div></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#reviewCarousel" data-bs-slide="prev" aria-label="Previous review"><span class="review-arrow"><i class="bi bi-chevron-left" aria-hidden="true"></i></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#reviewCarousel" data-bs-slide="next" aria-label="Next review"><span class="review-arrow"><i class="bi bi-chevron-right" aria-hidden="true"></i></span></button>
+        </div>
+        <p class="small-note mb-0">Sample testimonials written for this activity.</p>
+      </div>
+    </section>
+
+    <!-- 6. Contact: required fields have matching labels, IDs, names, and types. -->
+    <section class="section-space" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="text-center"><h2 class="section-heading" id="contactHeading">Get In Touch</h2><p class="section-subtitle">Have a question about a plan? Fill out the form below.</p></div>
+        <form id="contactForm" class="contact-form needs-validation" novalidate>
+          <div class="row g-4">
+            <div class="col-md-6"><label for="firstName" class="form-label">First Name</label><input type="text" class="form-control" id="firstName" name="first_name" autocomplete="given-name" maxlength="60" required><div class="invalid-feedback">Please enter your first name.</div></div>
+            <div class="col-md-6"><label for="lastName" class="form-label">Last Name</label><input type="text" class="form-control" id="lastName" name="last_name" autocomplete="family-name" maxlength="60" required><div class="invalid-feedback">Please enter your last name.</div></div>
+            <div class="col-12"><label for="email" class="form-label">Email Address</label><input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" autocomplete="email" maxlength="254" required><div class="invalid-feedback">Please enter a valid email address.</div></div>
+            <div class="col-12"><label for="message" class="form-label">Message</label><textarea class="form-control" id="message" name="message" rows="5" minlength="10" maxlength="2000" required></textarea><div class="invalid-feedback">Please enter a message with at least 10 characters.</div></div>
+            <div class="col-12"><button class="btn btn-spotify w-100 py-2" type="submit">Submit Form</button><p class="small-note text-center mt-3 mb-0">Activity demo: your message is validated in this browser and is not sent.</p></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center">
+    <div class="container">
+      <div class="social-links"><a href="https://www.facebook.com/Spotify" aria-label="Spotify on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a><a href="https://x.com/Spotify" aria-label="Spotify on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a><a href="https://www.spotify.com/" aria-label="Spotify official website"><i class="bi bi-spotify" aria-hidden="true"></i></a></div>
+      <p class="mb-1">© 2026 Marwin Roxas. Built with Bootstrap 5.</p><p class="mb-0">Spotify-themed student project. Not affiliated with Spotify.</p>
+    </div>
+  </footer>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast" id="feedbackToast" role="status" aria-live="polite" aria-atomic="true"><div class="d-flex"><div class="toast-body" id="toastMessage"></div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close notification"></button></div></div></div>
+
+  <dialog class="demo-dialog" id="demoDialog" aria-labelledby="demoDialogTitle" aria-describedby="demoDialogText">
+    <div class="dialog-symbol" id="demoDialogSymbol" aria-hidden="true">!</div>
+    <h2 id="demoDialogTitle"></h2><p id="demoDialogText"></p>
+    <div class="d-flex gap-2 justify-content-center mt-4"><button class="btn btn-spotify px-4 py-2" id="dialogConfirm" type="button">OK</button><button class="btn btn-secondary" id="dialogCancel" type="button">Cancel</button></div>
+  </dialog>
+  <script src="bootstrap5/js/bootstrap.bundle.min.js"></script>
+  <script src="bootstrap5/js/sweetalert2.all.min.js"></script>
+  <script>
+    // SweetAlert2 is used after setup. A native dialog keeps the starter usable offline.
+    const demoDialog = document.getElementById('demoDialog');
+    const alerts = window.Swal || {
+      isVisible: function () { return demoDialog.open; },
+      fire: function (options) {
+        return new Promise(function (resolve) {
+          document.getElementById('demoDialogTitle').textContent = options.title || '';
+          document.getElementById('demoDialogText').textContent = options.text || '';
+          document.getElementById('demoDialogSymbol').textContent = options.icon === 'success' ? '✓' : options.icon === 'question' ? '?' : '!';
+          const confirm = document.getElementById('dialogConfirm');
+          const cancel = document.getElementById('dialogCancel');
+          confirm.textContent = options.confirmButtonText || 'OK';
+          cancel.textContent = options.cancelButtonText || 'Cancel';
+          cancel.hidden = !options.showCancelButton;
+          let confirmed = false;
+          confirm.onclick = function () { confirmed = true; demoDialog.close(); };
+          cancel.onclick = function () { demoDialog.close(); };
+          demoDialog.addEventListener('close', function () { resolve({ isConfirmed: confirmed }); }, { once: true });
+          demoDialog.showModal();
+        });
+      }
+    };
+    // Change Bootstrap's theme attribute and update the moon/sun icon.
+    const root = document.documentElement;
+    try {
+      const icons = document.querySelector('link[href="bootstrap5/css/bootstrap-icons.min.css"]');
+      if (icons.sheet && icons.sheet.cssRules.length > 1) root.classList.add('icons-ready');
+    } catch (error) { if (window.Swal) root.classList.add('icons-ready'); }
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    function setTheme(theme) {
+      root.setAttribute('data-bs-theme', theme);
+      themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      try { localStorage.setItem('spotifyActivityTheme', theme); } catch (error) { /* File mode may restrict storage. */ }
+    }
+    try { setTheme(localStorage.getItem('spotifyActivityTheme') === 'dark' ? 'dark' : 'light'); } catch (error) { setTheme('light'); }
+    function showToast(message) {
+      document.getElementById('toastMessage').textContent = message;
+      (bootstrap.Toast.getInstance(document.getElementById('feedbackToast')) || new bootstrap.Toast(document.getElementById('feedbackToast'), { delay: 2500 })).show();
+    }
+    themeToggle.addEventListener('click', function () {
+      const theme = root.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light';
+      setTheme(theme);
+      showToast(theme === 'dark' ? 'Dark mode is on.' : 'Light mode is on.');
+    });
+
+    // Close the mobile navigation after a section link is selected.
+    document.querySelectorAll('#mainNavbar .nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        const menu = document.getElementById('mainNavbar');
+        if (menu.classList.contains('show')) (bootstrap.Collapse.getInstance(menu) || new bootstrap.Collapse(menu, { toggle: false })).hide();
+      });
+    });
+
+    // Demonstrate a subscription selection without processing a real payment.
+    document.querySelectorAll('.plan-button').forEach(function (button) {
+      button.addEventListener('click', async function () {
+        const result = await alerts.fire({ title: 'Choose Premium ' + button.dataset.plan + '?', text: 'Illustrative price: ₱' + Number(button.dataset.price).toFixed(2) + '/month. This is a classroom demo.', icon: 'question', showCancelButton: true, confirmButtonText: 'Select demo plan', confirmButtonColor: '#087c35', cancelButtonText: 'Cancel' });
+        if (result.isConfirmed) await alerts.fire({ title: 'Plan selected!', text: 'You selected Premium ' + button.dataset.plan + ' for this demo. No account was created and no payment was taken.', icon: 'success', confirmButtonColor: '#087c35' });
+      });
+    });
+
+    // Validate the form locally, show feedback, then reset it after success.
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      ['firstName', 'lastName', 'email', 'message'].forEach(function (id) {
+        const input = document.getElementById(id);
+        input.value = input.value.trim();
+        input.setCustomValidity(input.value ? '' : 'This field is required.');
+      });
+      const message = document.getElementById('message');
+      if (message.value.length < 10) message.setCustomValidity('Please enter at least 10 characters.');
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) {
+        form.querySelector(':invalid').focus();
+        showToast('Please check the highlighted fields.');
+        return;
+      }
+      alerts.fire({ title: 'Form validated!', text: 'Thank you, ' + document.getElementById('firstName').value + '. Your form passed the demo validation. No message was sent.', icon: 'success', confirmButtonColor: '#087c35' });
+      form.reset();
+      form.classList.remove('was-validated');
+    });
+    form.addEventListener('input', function (event) { if (event.target.setCustomValidity) event.target.setCustomValidity(''); });
+
+    // Reproduce the reference's warning for common inspect/save/screenshot keys.
+    // Browser JavaScript cannot prevent operating-system screenshots or secure source code.
+    function showActivityWarning() {
+      if (alerts.isVisible()) return;
+      alerts.fire({ icon: 'warning', title: 'Bawal Inspect / Screenshot / Save!', text: 'Bawal mag-screenshot!', confirmButtonText: 'Sige po, Sir!', confirmButtonColor: '#087c35' });
+    }
+    document.addEventListener('contextmenu', function (event) { event.preventDefault(); showActivityWarning(); });
+    document.addEventListener('keydown', function (event) {
+      const key = event.key.toLowerCase();
+      const modifier = event.ctrlKey || event.metaKey;
+      if (key === 'f12' || key === 'printscreen' || (modifier && ['s', 'u', 'p'].includes(key)) || (modifier && event.shiftKey && ['i', 'j', 'c'].includes(key))) {
+        event.preventDefault();
+        showActivityWarning();
+      }
+    });
+  </script>
+</body>
+</html>
